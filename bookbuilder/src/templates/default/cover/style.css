@@ -1,0 +1,178 @@
+/* ============================================
+   Cover Template — Editorial cover layout
+   ============================================ */
+
+.cover-layout {
+  page: cover;
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.cover-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--color-primary-darker) 0%, var(--color-primary) 60%, var(--color-accent) 100%);
+  z-index: 0;
+}
+
+.cover-pattern {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,0.08) 0%, transparent 30%),
+    radial-gradient(circle at 80% 70%, rgba(255,255,255,0.06) 0%, transparent 40%),
+    repeating-linear-gradient(45deg, transparent, transparent 8mm, rgba(255,255,255,0.025) 8mm, rgba(255,255,255,0.025) 9mm);
+  z-index: 1;
+}
+
+.cover-spine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 88mm;
+  height: 100%;
+  background: var(--color-bg);
+  z-index: 2;
+  box-shadow: 0.5pt 0 0 var(--color-border), 4mm 0 12mm rgba(0,0,0,0.05);
+}
+
+.cover-spine::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0.5pt;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent 0%, var(--color-border) 10%, var(--color-border) 90%, transparent 100%);
+}
+
+.cover-content {
+  position: relative;
+  z-index: 3;
+  margin-top: auto;
+  margin-bottom: auto;
+  padding: 0 12mm 0 18mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  width: 88mm;
+}
+
+.cover-brand {
+  display: flex;
+  align-items: center;
+  gap: 6pt;
+  margin-bottom: 8mm;
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: 2pt;
+  font-weight: var(--font-weight-semibold);
+}
+
+.cover-brand-mark {
+  width: 10pt;
+  height: 10pt;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  border-radius: 2pt;
+}
+
+.cover-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 6pt;
+  margin-bottom: 5mm;
+}
+
+.cover-eyebrow-line {
+  width: 12mm;
+  height: 1.5pt;
+  background: var(--color-primary);
+  border-radius: var(--radius-sm);
+}
+
+.cover-eyebrow-text {
+  font-size: var(--font-size-xs);
+  color: var(--color-primary);
+  text-transform: uppercase;
+  letter-spacing: 2pt;
+  font-weight: var(--font-weight-bold);
+}
+
+.cover-heading {
+  font-family: var(--font-display);
+  font-size: 30pt;
+  font-weight: var(--font-weight-black);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  margin: 0 0 6mm 0;
+  padding: 0;
+  border: none;
+  color: var(--color-text);
+  text-shadow: none;
+}
+
+.cover-subtitle {
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-base);
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.cover-subtitle p {
+  margin: 0 0 2mm 0;
+  text-align: left;
+  hyphens: none;
+}
+
+.cover-subtitle ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.cover-subtitle li {
+  padding: 1.5mm 0;
+  border-bottom: 0.5pt solid var(--color-border);
+  line-height: var(--line-height-base);
+}
+
+.cover-subtitle li:last-child { border-bottom: none; }
+
+.cover-meta {
+  display: flex;
+  align-items: center;
+  gap: 4pt;
+  margin-top: 8mm;
+}
+
+.cover-meta-divider {
+  width: 8mm;
+  height: 1pt;
+  background: var(--color-text);
+  opacity: 0.3;
+}
+
+.cover-chapter-label {
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: 1.5pt;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+}
+
+.cover-page-num {
+  font-family: var(--font-display);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+}

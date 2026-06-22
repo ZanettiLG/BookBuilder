@@ -1,0 +1,14 @@
+{
+  "name": "Summary",
+  "description": "Resumo ou conclusão de capítulo. Card destacado com fundo gradiente azul claro, ícone de checklist, e divisor decorativo. Para encerramento de capítulo, pontos-chave, ou revisão. Compartilha página.",
+  "version": "1.0.0",
+  "constraints": {
+    "fullPage": false,
+    "canSharePage": true,
+    "minHeightMm": 40,
+    "maxHeightMm": 200
+  },
+  "defaults": {
+    "contentHtml": ""
+  }
+}

@@ -1,0 +1,35 @@
+<header class="page-header">
+  <span class="brand-mark">{{chapterTitle}}</span>
+  <span class="page-number-pill">{{pageNumber}}</span>
+</header>
+
+<div class="code-content">
+  <div class="code-intro">
+    <div class="code-eyebrow">
+      <span class="code-eyebrow-line"></span>
+      <span class="code-eyebrow-text">{{type}}</span>
+    </div>
+    <div class="code-meta">
+      <span class="code-meta-label">Capítulo</span>
+      <span class="code-meta-value">{{chapterTitle}}</span>
+    </div>
+  </div>
+
+  <main class="code-area">
+    <div class="code-toolbar">
+      <span class="code-toolbar-dot"></span>
+      <span class="code-toolbar-dot"></span>
+      <span class="code-toolbar-dot"></span>
+      <span class="code-toolbar-title">code-snippet</span>
+    </div>
+    <div class="code-body">
+      {{{content}}}
+    </div>
+  </main>
+</div>
+
+<footer class="page-footer">
+  <span class="footer-section">{{type}}</span>
+  <span class="footer-toc">{{chapterTitle}}</span>
+  <span class="footer-page">p. {{pageNumber}}</span>
+</footer>

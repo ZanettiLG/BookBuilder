@@ -1,0 +1,15 @@
+{
+  "name": "Cover",
+  "description": "Capa editorial do capítulo. Usa layout de duas zonas: painel branco à esquerda com título e metadados, e fundo com gradiente à direita. Ocupa página inteira. Usar APENAS para a primeira seção do capítulo.",
+  "version": "1.0.0",
+  "constraints": {
+    "fullPage": true,
+    "canSharePage": false,
+    "minHeightMm": 257,
+    "maxHeightMm": 257
+  },
+  "defaults": {
+    "contentType": "cover",
+    "contentHtml": ""
+  }
+}

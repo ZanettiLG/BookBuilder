@@ -1,0 +1,15 @@
+{
+  "name": "CodeBlock",
+  "description": "Bloco de código com estética de editor macOS (toolbar com 3 dots, dark theme). Exibe código-fonte formatado com numeração de linha. Pode compartilhar página com texto explicativo. Usar para trechos de código, comandos de terminal, ou arquivos de configuração.",
+  "version": "1.0.0",
+  "constraints": {
+    "fullPage": false,
+    "canSharePage": true,
+    "minHeightMm": 50,
+    "maxHeightMm": 200
+  },
+  "defaults": {
+    "language": "code",
+    "contentHtml": ""
+  }
+}

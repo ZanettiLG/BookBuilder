@@ -1,0 +1,34 @@
+<header class="page-header">
+  <span class="brand-mark">{{chapterTitle}}</span>
+  <span class="page-number-pill">{{pageNumber}}</span>
+</header>
+
+<div class="theory-content">
+  <div class="content-main">
+    <div class="content-inner">
+      {{{content}}}
+    </div>
+  </div>
+
+  <aside class="content-sidebar">
+    <div class="sidebar-section">
+      <span class="sidebar-label">Tipo</span>
+      <span class="type-badge type-{{type}}">{{type}}</span>
+    </div>
+    <div class="sidebar-section">
+      <span class="sidebar-label">Capítulo</span>
+      <span class="sidebar-value">{{chapterTitle}}</span>
+    </div>
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-section">
+      <span class="sidebar-label">Página</span>
+      <span class="sidebar-value">{{pageNumber}}</span>
+    </div>
+  </aside>
+</div>
+
+<footer class="page-footer">
+  <span class="footer-section">{{type}}</span>
+  <span class="footer-toc">{{chapterTitle}}</span>
+  <span class="footer-page">p. {{pageNumber}}</span>
+</footer>

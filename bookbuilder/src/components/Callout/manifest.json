@@ -1,0 +1,15 @@
+{
+  "name": "Callout",
+  "description": "Bloco de destaque (callout) para dicas, avisos, notas ou informações importantes. Exibe ícone + borda colorida por tipo. Tipos: info (azul, padrão), tip (verde), warning (amarelo), note (cinza). Muito pequeno, sempre compartilha página.",
+  "version": "1.0.0",
+  "constraints": {
+    "fullPage": false,
+    "canSharePage": true,
+    "minHeightMm": 15,
+    "maxHeightMm": 80
+  },
+  "defaults": {
+    "calloutType": "info",
+    "contentHtml": ""
+  }
+}

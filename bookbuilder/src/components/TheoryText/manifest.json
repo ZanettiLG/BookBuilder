@@ -1,0 +1,14 @@
+{
+  "name": "TheoryText",
+  "description": "Texto teórico com heading. Layout limpo de corpo único adequado para parágrafos, listas, e explicações conceituais. Pode compartilhar página com outros componentes (Callout, Exercise). Usar para seções teóricas e explicativas.",
+  "version": "1.0.0",
+  "constraints": {
+    "fullPage": false,
+    "canSharePage": true,
+    "minHeightMm": 40,
+    "maxHeightMm": 200
+  },
+  "defaults": {
+    "contentHtml": ""
+  }
+}

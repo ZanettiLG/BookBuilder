@@ -1,0 +1,50 @@
+/* ============================================
+   Multi-Component Page Layout
+   Stacking of multiple components within one A4 page
+   ============================================ */
+
+.component-page {
+  display: flex;
+  flex-direction: column;
+  width: 210mm;
+  height: 297mm;
+  overflow: hidden;
+}
+
+.component-page-header {
+  flex-shrink: 0;
+}
+
+.component-page-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.component-page-footer {
+  flex-shrink: 0;
+}
+
+/* Component slot — each component instance */
+.component-slot {
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+/* Divider between components sharing a page */
+.component-divider {
+  height: 0.5pt;
+  background: var(--color-border);
+  margin: 2mm 15mm;
+  flex-shrink: 0;
+}
+
+/* Full-page component — fills entire page body */
+.component-slot.full-page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}

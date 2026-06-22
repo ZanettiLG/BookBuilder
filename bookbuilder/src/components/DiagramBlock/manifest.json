@@ -1,0 +1,15 @@
+{
+  "name": "DiagramBlock",
+  "description": "Diagrama técnico (flowchart, sequence, class, etc). Ocupa página inteira com espaço para o diagrama. Ideal para fluxogramas, diagramas de sequência, ou arquiteturas. NOTA: requer mermaid-cli para renderização final em PDF.",
+  "version": "1.0.0",
+  "constraints": {
+    "fullPage": true,
+    "canSharePage": false,
+    "minHeightMm": 150,
+    "maxHeightMm": 257
+  },
+  "defaults": {
+    "diagramType": "diagram",
+    "contentHtml": ""
+  }
+}

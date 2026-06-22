@@ -1,0 +1,244 @@
+/* ============================================
+   BookBuilder Print Rules — Global page layout
+   Ported from templates/default/theme/print.css
+   ============================================ */
+
+@page {
+  size: A4;
+  margin: 0;
+  @top-center { content: none; }
+  @bottom-center { content: none; }
+}
+
+@page cover { margin: 0; }
+@page code-page { margin: 0; }
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--color-bg);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ============================================
+   Page container — Fixed A4 dimensions
+   ============================================ */
+
+.page {
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  overflow: hidden;
+  page-break-after: always;
+  background: var(--color-bg);
+}
+
+.page:last-child { page-break-after: avoid; }
+
+/* ============================================
+   Page Header & Footer (shared across layouts)
+   ============================================ */
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5mm 15mm;
+  border-bottom: 0.5pt solid var(--color-border);
+  background: var(--color-bg);
+}
+
+.page-header .brand-mark {
+  string-set: chapter-title attr(data-chapter);
+  display: flex;
+  display: flex;
+  align-items: center;
+  gap: 6pt;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 1.5pt;
+  font-weight: var(--font-weight-semibold);
+}
+
+.page-header .brand-mark::before {
+  content: '';
+  display: inline-block;
+  width: 8pt;
+  height: 8pt;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  border-radius: 2pt;
+}
+
+.page-header .page-number-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24pt;
+  height: 18pt;
+  padding: 0 8pt;
+  background: var(--color-primary-xlight);
+  color: var(--color-primary-dark);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  border-radius: var(--radius-full);
+}
+
+.page-footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5mm 15mm;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+  border-top: 0.5pt solid var(--color-border);
+  background: var(--color-bg);
+}
+
+.page-footer .footer-section,
+.page-footer .footer-toc,
+.page-footer .footer-page {
+  display: flex;
+  align-items: center;
+  gap: 6pt;
+}
+
+.page-footer .footer-toc {
+  flex: 1;
+  text-align: center;
+  justify-content: center;
+}
+
+/* ============================================
+   Typography within pages
+   ============================================ */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  color: var(--color-text);
+  margin-top: 0;
+}
+
+h1 {
+  font-size: var(--font-size-2xl);
+  margin-bottom: 4mm;
+  border-bottom: 1.5pt solid var(--color-border);
+  padding-bottom: 3mm;
+}
+
+h2 {
+  font-size: var(--font-size-xl);
+  margin-bottom: 3mm;
+}
+
+h3 {
+  font-size: var(--font-size-lg);
+  margin-bottom: 2mm;
+  color: var(--color-text-secondary);
+}
+
+h4 {
+  font-size: var(--font-size-md);
+  margin-bottom: 1.5mm;
+  color: var(--color-text-secondary);
+}
+
+p {
+  margin: 0 0 2mm 0;
+  line-height: var(--line-height-base);
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+ul, ol {
+  margin: 0 0 2mm 0;
+  padding-left: 6mm;
+}
+
+li {
+  margin-bottom: 1mm;
+}
+
+blockquote {
+  margin: 3mm 0;
+  padding: 3mm 5mm;
+  border-left: 3pt solid var(--color-primary);
+  background: var(--color-primary-xlight);
+  font-style: italic;
+  color: var(--color-text-secondary);
+}
+
+/* Code blocks */
+pre {
+  margin: 3mm 0;
+  padding: 3mm;
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: var(--radius-md);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+  overflow: hidden;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--color-bg-tertiary);
+  padding: 1pt 4pt;
+  border-radius: var(--radius-xs);
+}
+
+pre code {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 3mm 0;
+  font-size: var(--font-size-sm);
+}
+
+th {
+  background: var(--color-bg-tertiary);
+  font-weight: var(--font-weight-semibold);
+  text-align: left;
+  padding: 2mm 3mm;
+  border-bottom: 1pt solid var(--color-border-strong);
+}
+
+td {
+  padding: 2mm 3mm;
+  border-bottom: 0.5pt solid var(--color-border);
+}
+
+/* Images */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}

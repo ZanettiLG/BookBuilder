@@ -1,0 +1,16 @@
+{
+  "name": "Image",
+  "description": "Imagem ou diagrama rasterizado. Exibe imagens com legenda opcional (alt text). Usa dimensionamento responsivo com altura máxima de 180mm para caber em páginas A4. Pode compartilhar página com outros componentes.",
+  "version": "1.0.0",
+  "constraints": {
+    "fullPage": false,
+    "canSharePage": true,
+    "minHeightMm": 30,
+    "maxHeightMm": 200
+  },
+  "defaults": {
+    "contentHtml": "",
+    "imageSrc": "",
+    "imageAlt": ""
+  }
+}

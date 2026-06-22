@@ -1,0 +1,15 @@
+{
+  "name": "MindMap",
+  "description": "Mapa mental ou diagrama Mermaid grande. Ocupa página inteira com espaço central para o diagrama. Ideal para mindmaps, diagramas conceituais, ou visualizações hierárquicas. NOTA: requer mermaid-cli para renderização final em PDF.",
+  "version": "1.0.0",
+  "constraints": {
+    "fullPage": true,
+    "canSharePage": false,
+    "minHeightMm": 180,
+    "maxHeightMm": 257
+  },
+  "defaults": {
+    "diagramType": "mindmap",
+    "contentHtml": ""
+  }
+}

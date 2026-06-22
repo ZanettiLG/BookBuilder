@@ -1,0 +1,31 @@
+<div class="cover-bg">
+  <div class="cover-pattern"></div>
+</div>
+
+<div class="cover-spine"></div>
+
+<div class="cover-content">
+  <div class="cover-brand">
+    <span class="cover-brand-mark"></span>
+    <span class="cover-brand-text">BookBuilder</span>
+  </div>
+
+  <div class="cover-eyebrow">
+    <span class="cover-eyebrow-line"></span>
+    <span class="cover-eyebrow-text">{{type}}</span>
+  </div>
+
+  <h1 class="cover-heading">{{sectionTitle}}</h1>
+
+  {{#if content}}
+  <div class="cover-subtitle">
+    {{{content}}}
+  </div>
+  {{/if}}
+
+  <div class="cover-meta">
+    <div class="cover-meta-divider"></div>
+    <span class="cover-chapter-label">Capítulo</span>
+    <span class="cover-page-num">{{pageNumber}}</span>
+  </div>
+</div>

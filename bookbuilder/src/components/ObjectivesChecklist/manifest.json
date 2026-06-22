@@ -1,0 +1,14 @@
+{
+  "name": "ObjectivesChecklist",
+  "description": "Checklist de objetivos de aprendizagem. Exibe uma lista de checkboxes com ícone, dentro de um card destacado com fundo azul claro. Pode compartilhar página. Usar para listas de objetivos, checkpoints, ou itens de verificação.",
+  "version": "1.0.0",
+  "constraints": {
+    "fullPage": false,
+    "canSharePage": true,
+    "minHeightMm": 60,
+    "maxHeightMm": 200
+  },
+  "defaults": {
+    "contentHtml": ""
+  }
+}

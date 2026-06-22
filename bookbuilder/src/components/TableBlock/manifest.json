@@ -1,0 +1,14 @@
+{
+  "name": "TableBlock",
+  "description": "Tabela formatada com estilo editorial. Cabeçalhos com destaque laranja/amarelo, linhas zebradas. Para tabelas comparativas, dados estruturados, ou matrizes. Compartilha página.",
+  "version": "1.0.0",
+  "constraints": {
+    "fullPage": false,
+    "canSharePage": true,
+    "minHeightMm": 30,
+    "maxHeightMm": 180
+  },
+  "defaults": {
+    "contentHtml": ""
+  }
+}

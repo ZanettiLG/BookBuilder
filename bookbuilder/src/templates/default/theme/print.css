@@ -1,0 +1,374 @@
+/* ============================================
+   BookBuilder Print Rules
+   Applied to all pages
+   ============================================ */
+
+@page {
+  size: A4;
+  margin: 0;
+  @top-center { content: none; }
+  @bottom-center { content: none; }
+}
+
+@page cover { margin: 0; }
+@page code-page { margin: 0; }
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--color-bg);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ============================================
+   Page container — Fixed A4 dimensions
+   ============================================ */
+
+.page {
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  overflow: hidden;
+  page-break-after: always;
+  background: var(--color-bg);
+}
+
+.page:last-child { page-break-after: avoid; }
+
+/* ============================================
+   Page Header & Footer
+   ============================================ */
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5mm 15mm;
+  border-bottom: 0.5pt solid var(--color-border);
+  background: var(--color-bg);
+}
+
+.page-header .brand-mark {
+  display: flex;
+  align-items: center;
+  gap: 6pt;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 1.5pt;
+  font-weight: var(--font-weight-semibold);
+}
+
+.page-header .brand-mark::before {
+  content: '';
+  display: inline-block;
+  width: 8pt;
+  height: 8pt;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  border-radius: 2pt;
+}
+
+.page-header .page-number-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24pt;
+  height: 18pt;
+  padding: 0 8pt;
+  background: var(--color-primary-xlight);
+  color: var(--color-primary-dark);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  border-radius: var(--radius-full);
+}
+
+.page-footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5mm 15mm;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+  border-top: 0.5pt solid var(--color-border);
+  background: var(--color-bg);
+}
+
+.page-footer .footer-section,
+.page-footer .footer-toc,
+.page-footer .footer-page {
+  display: flex;
+  align-items: center;
+  gap: 6pt;
+}
+
+.page-footer .footer-toc {
+  flex: 1;
+  justify-content: center;
+  font-style: italic;
+  color: var(--color-text-secondary);
+  max-width: 50%;
+  text-align: center;
+}
+
+.page-footer .footer-page {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+}
+
+/* ============================================
+   Typography — Hierarchy
+   ============================================ */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  color: var(--color-text);
+  margin: 0 0 var(--space-sm) 0;
+  letter-spacing: -0.01em;
+}
+
+h1 { font-size: var(--font-size-2xl); }
+h2 { font-size: var(--font-size-xl); padding-bottom: var(--space-2xs); }
+h3 { font-size: var(--font-size-lg); }
+h4 { font-size: var(--font-size-md); }
+h5 {
+  font-size: var(--font-size-base);
+  text-transform: uppercase;
+  letter-spacing: 1pt;
+}
+h6 {
+  font-size: var(--font-size-sm);
+  text-transform: uppercase;
+  letter-spacing: 1pt;
+  color: var(--color-text-secondary);
+}
+
+p {
+  margin: 0 0 var(--space-sm) 0;
+  line-height: var(--line-height-base);
+  text-align: justify;
+  hyphens: auto;
+}
+
+strong { font-weight: var(--font-weight-semibold); }
+em { font-style: italic; }
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  border-bottom: 1pt solid var(--color-primary-light);
+}
+
+mark {
+  background: var(--color-warning-light);
+  color: var(--color-text);
+  padding: 1pt 3pt;
+  border-radius: var(--radius-xs);
+}
+
+hr {
+  border: none;
+  border-top: 0.5pt solid var(--color-border);
+  margin: var(--space-md) 0;
+}
+
+ul, ol {
+  padding-left: 1.4em;
+  margin: 0 0 var(--space-sm) 0;
+}
+
+li {
+  margin-bottom: 3pt;
+  line-height: var(--line-height-base);
+  padding-left: 4pt;
+}
+
+li::marker { color: var(--color-primary); }
+
+/* ============================================
+   Code blocks
+   ============================================ */
+
+code {
+  font-family: var(--font-mono);
+  font-size: 9pt;
+  line-height: 1.5;
+  background: var(--color-bg-tertiary);
+  padding: 1.5pt 5pt;
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+pre {
+  font-family: var(--font-mono);
+  font-size: 9pt;
+  line-height: 1.55;
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: var(--radius-md);
+  padding: 6mm;
+  margin: 0 0 var(--space-sm) 0;
+  overflow: hidden;
+  white-space: pre-wrap;
+  word-break: break-word;
+  position: relative;
+  border: 0.5pt solid #1e293b;
+}
+
+pre::before {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 6pt;
+  background-image: radial-gradient(circle, #475569 1pt, transparent 1pt);
+  background-size: 8pt 6pt;
+  background-repeat: repeat-x;
+  margin-bottom: var(--space-sm);
+  opacity: 0.5;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  color: #e2e8f0;
+  font-size: inherit;
+}
+
+/* ============================================
+   Tables
+   ============================================ */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 var(--space-sm) 0;
+  font-size: var(--font-size-sm);
+  background: var(--color-bg);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: 0 0 0 0.5pt var(--color-border);
+}
+
+th, td {
+  padding: 5pt 8pt;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 0.5pt solid var(--color-border);
+}
+
+th {
+  background: var(--color-primary-xlight);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary-darker);
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.5pt;
+  border-bottom: 1pt solid var(--color-primary-light);
+}
+
+tr:last-child td { border-bottom: none; }
+tr:nth-child(even) td { background: var(--color-bg-secondary); }
+
+/* ============================================
+   Blockquotes & Callouts
+   ============================================ */
+
+blockquote {
+  margin: 0 0 var(--space-sm) 0;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-primary-xlight);
+  border-left: 3pt solid var(--color-primary);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+  position: relative;
+}
+
+blockquote p:last-child { margin-bottom: 0; }
+
+blockquote > p > strong:first-child {
+  display: inline-block;
+  margin-bottom: 4pt;
+  color: var(--color-warning);
+  text-transform: uppercase;
+  letter-spacing: 0.5pt;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+/* ============================================
+   Section blocks within a page
+   ============================================ */
+
+.section-block {
+  position: relative;
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-md);
+}
+
+.section-block:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.section-block + .section-block {
+  border-top: 0.5pt dashed var(--color-border);
+  padding-top: var(--space-md);
+}
+
+.section-block::before {
+  content: '';
+  position: absolute;
+  top: -3pt;
+  left: 0;
+  width: 30pt;
+  height: 3pt;
+  background: var(--color-border-strong);
+  border-radius: var(--radius-sm);
+}
+
+.section-block.section-cover::before { background: var(--type-cover); width: 50pt; height: 4pt; }
+.section-block.section-theory::before,
+.section-block.section-theory-full::before { background: var(--type-theory); }
+.section-block.section-code::before,
+.section-block.section-code-full::before { background: var(--type-code); }
+.section-block.section-objectives::before { background: var(--type-objectives); }
+.section-block.section-exercise::before { background: var(--type-exercise); }
+.section-block.section-summary::before { background: var(--type-summary); }
+.section-block.section-callout::before { background: var(--type-callout); }
+.section-block.section-mindmap::before { background: var(--type-mindmap); }
+.section-block.section-table::before { background: var(--type-table); }
+.section-block.section-diagram::before { background: var(--type-diagram); }
+.section-block.section-image::before { background: var(--color-accent); }
+
+.section-block h2 {
+  font-size: var(--font-size-lg);
+  margin-top: var(--space-2xs);
+  margin-bottom: var(--space-sm);
+  border-bottom: none;
+  color: var(--color-text);
+  padding-bottom: 0;
+}
+
+.section-block h2 + * { margin-top: 0; }
+
+/* Hide heading of first section block — page already shows it */
+.section-block:first-of-type h2:first-child { display: none; }

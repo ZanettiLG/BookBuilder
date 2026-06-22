@@ -1,0 +1,14 @@
+{
+  "name": "Exercise",
+  "description": "Exercício ou Quick Check. Bloco destacado com borda roxa e label 'Quick Check'. Para perguntas de verificação de entendimento, exercícios práticos, ou desafios. Pequeno, sempre compartilha página.",
+  "version": "1.0.0",
+  "constraints": {
+    "fullPage": false,
+    "canSharePage": true,
+    "minHeightMm": 20,
+    "maxHeightMm": 100
+  },
+  "defaults": {
+    "contentHtml": ""
+  }
+}

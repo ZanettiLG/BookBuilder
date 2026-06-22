@@ -1,0 +1,142 @@
+/* ============================================
+   Code Template — Code editor aesthetic
+   ============================================ */
+
+.code-layout {
+  page: code-page;
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+  font-family: var(--font-sans);
+  overflow: hidden;
+}
+
+.code-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 6mm 12mm;
+  gap: 5mm;
+  min-height: 0;
+}
+
+.code-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 4mm;
+  border-bottom: 0.5pt solid var(--color-border);
+}
+
+.code-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 6pt;
+}
+
+.code-eyebrow-line {
+  width: 8mm;
+  height: 1.5pt;
+  background: var(--color-info);
+  border-radius: var(--radius-sm);
+}
+
+.code-eyebrow-text {
+  font-size: var(--font-size-xs);
+  color: var(--color-info);
+  text-transform: uppercase;
+  letter-spacing: 1.5pt;
+  font-weight: var(--font-weight-bold);
+}
+
+.code-meta {
+  display: flex;
+  align-items: center;
+  gap: 4pt;
+}
+
+.code-meta-label {
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: 1pt;
+  color: var(--color-text-tertiary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.code-meta-value {
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+  font-weight: var(--font-weight-medium);
+}
+
+.code-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #0f172a;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 0.5pt solid #1e293b;
+  min-height: 0;
+}
+
+.code-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 4pt;
+  padding: 3mm 4mm;
+  background: #1e293b;
+  border-bottom: 0.5pt solid #0f172a;
+}
+
+.code-toolbar-dot {
+  width: 7pt;
+  height: 7pt;
+  border-radius: 50%;
+  background: #475569;
+}
+
+.code-toolbar-dot:nth-child(1) { background: #ef4444; }
+.code-toolbar-dot:nth-child(2) { background: #eab308; }
+.code-toolbar-dot:nth-child(3) { background: #22c55e; }
+
+.code-toolbar-title {
+  margin-left: 8pt;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: #94a3b8;
+  text-transform: lowercase;
+  letter-spacing: 0.5pt;
+}
+
+.code-body {
+  flex: 1;
+  padding: 5mm 6mm;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.code-body pre {
+  margin: 0;
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: #e2e8f0;
+  font-family: var(--font-mono);
+  font-size: 9pt;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.code-body pre::before { display: none; }
+
+.code-body code {
+  background: none;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
