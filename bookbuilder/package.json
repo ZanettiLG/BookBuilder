@@ -25,7 +25,7 @@
     "docx": "^9.7.1",
     "handlebars": "^4.7.8",
     "markdown-it": "^14.2.0",
-    "pino": "^9.3.0",
+    "pino": "^10.3.1",
     "pino-pretty": "^11.2.0",
     "puppeteer": "^25.1.0",
     "svelte": "^5.0.0",
